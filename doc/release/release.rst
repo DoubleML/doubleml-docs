@@ -7,6 +7,98 @@ Release Notes
 
   .. tab-item:: Python
 
+    .. dropdown:: DoubleML 0.11.5
+      :class-title: sd-bg-primary sd-font-weight-bold
+      :open:
+
+      - **Release highlight:** Experimental preview of a new model hierarchy based on ``DoubleMLScalar`` (by :user:`SvenKlaassen`)
+        `Py #394 <https://github.com/DoubleML/doubleml-for-py/pull/394>`_
+
+        - New base classes ``DoubleMLBase``, ``DoubleMLScalar`` and ``LinearScoreMixin`` with a stepwise workflow
+          (``draw_sample_splitting()``, ``fit_nuisance_models()``, ``estimate_causal_parameters()``)
+        - First models ``PLR`` (``doubleml.plm.plr_scalar``), ``IRM`` (``doubleml.irm.irm_scalar``) and ``PLRVector``
+          for multiple treatments, including ``tune_ml_models()``, ``evaluate_learners()``, sensitivity analysis and ``cate()`` / ``gate()``
+        - The new classes are experimental and their API may change in future releases. The existing model classes are unchanged.
+        - Follow-up fixes (by :user:`SvenKlaassen` and :user:`vrjdev`)
+          `Py #416 <https://github.com/DoubleML/doubleml-for-py/pull/416>`_
+          `Py #441 <https://github.com/DoubleML/doubleml-for-py/pull/441>`_
+          `Py #443 <https://github.com/DoubleML/doubleml-for-py/pull/443>`_
+          `Py #466 <https://github.com/DoubleML/doubleml-for-py/pull/466>`_
+          `Py #467 <https://github.com/DoubleML/doubleml-for-py/pull/467>`_
+          `Py #468 <https://github.com/DoubleML/doubleml-for-py/pull/468>`_
+
+      - Retain raw (unprocessed) propensity scores in ``DoubleMLIRM`` via the new ``raw_propensity`` property (by :user:`leninworld`)
+        `Py #405 <https://github.com/DoubleML/doubleml-for-py/pull/405>`_
+
+      - ``DoubleMLPLR.cate()`` accepts a list of basis DataFrames (one per repetition) (by :user:`SvenKlaassen`)
+        `Py #394 <https://github.com/DoubleML/doubleml-for-py/pull/394>`_
+
+      - **Bugfixes:**
+
+        - ``not_yet_treated`` control group in ``DoubleMLDIDBinary`` and ``DoubleMLDIDCSBinary`` (and therefore ``DoubleMLDIDMulti``)
+          for pre-treatment periods (by :user:`SvenKlaassen`)
+          `Py #393 <https://github.com/DoubleML/doubleml-for-py/pull/393>`_
+        - ``DoubleMLLPLR``: inner cross-fitting predictions were normalized by the number of outer folds (by :user:`masonrhayes`)
+          `Py #402 <https://github.com/DoubleML/doubleml-for-py/pull/402>`_
+        - ``normalize_ipw`` in ``DoubleMLIIVM`` (normalizes with the instrument) and ``DoubleMLSSM`` (weights normalized to mean one)
+          (by :user:`AsadGudzevic94` and :user:`vrjdev`)
+          `Py #413 <https://github.com/DoubleML/doubleml-for-py/pull/413>`_
+          `Py #427 <https://github.com/DoubleML/doubleml-for-py/pull/427>`_
+        - ``DoubleMLPQ``: preliminary estimate uses the correct propensities with external ``ml_m`` predictions (by :user:`AsadGudzevic94`)
+          `Py #436 <https://github.com/DoubleML/doubleml-for-py/pull/436>`_
+        - ``RDFlex``: nuisance predictions are no longer cast to integers for integer outcome or treatment columns (by :user:`vrjdev`)
+          `Py #425 <https://github.com/DoubleML/doubleml-for-py/pull/425>`_
+        - Cluster-robust standard errors when sample splits are set via ``set_sample_splitting()`` (by :user:`ssivitskii`)
+          `Py #422 <https://github.com/DoubleML/doubleml-for-py/pull/422>`_
+        - Sensitivity analysis: correct ``cf_d`` / ``cf_y`` orientation in ``sensitivity_plot()``, centered ``nu2`` re-estimation,
+          ``sensitivity_benchmark()`` for DID models, and non-negative standard errors when a ``DoubleMLFramework`` is multiplied by a negative scalar
+          (by :user:`AsadGudzevic94`, :user:`JanTeichertKluge`, :user:`SvenKlaassen`, and :user:`vrjdev`)
+          `Py #415 <https://github.com/DoubleML/doubleml-for-py/pull/415>`_
+          `Py #450 <https://github.com/DoubleML/doubleml-for-py/pull/450>`_
+          `Py #435 <https://github.com/DoubleML/doubleml-for-py/pull/435>`_
+          `Py #421 <https://github.com/DoubleML/doubleml-for-py/pull/421>`_
+        - Tuning: ``tune(tune_on_folds=True)`` with multiple treatments, ``tune_ml_models()`` for IV-type ``DoubleMLPLIV``,
+          and untuned learners keep their parameters in ``tune_ml_models()`` (by :user:`AsadGudzevic94` and :user:`vrjdev`)
+          `Py #438 <https://github.com/DoubleML/doubleml-for-py/pull/438>`_
+          `Py #439 <https://github.com/DoubleML/doubleml-for-py/pull/439>`_
+          `Py #447 <https://github.com/DoubleML/doubleml-for-py/pull/447>`_
+        - ``DoubleMLPolicyTree.predict()`` uses the fitted column order (by :user:`chenyangsu`)
+          `Py #475 <https://github.com/DoubleML/doubleml-for-py/pull/475>`_
+        - Further bugfixes and improved input validation (data classes, ``DoubleMLFramework``, RDD, policy tree, data generators)
+          (by :user:`alibb007`, :user:`AsadGudzevic94`, :user:`dylanpulver`, :user:`leninworld`, :user:`SvenKlaassen`, and :user:`vrjdev`)
+          `Py #412 <https://github.com/DoubleML/doubleml-for-py/pull/412>`_
+          `Py #437 <https://github.com/DoubleML/doubleml-for-py/pull/437>`_
+          `Py #452 <https://github.com/DoubleML/doubleml-for-py/pull/452>`_
+          `Py #456 <https://github.com/DoubleML/doubleml-for-py/pull/456>`_
+          `Py #457 <https://github.com/DoubleML/doubleml-for-py/pull/457>`_
+          `Py #458 <https://github.com/DoubleML/doubleml-for-py/pull/458>`_
+          `Py #460 <https://github.com/DoubleML/doubleml-for-py/pull/460>`_
+          `Py #462 <https://github.com/DoubleML/doubleml-for-py/pull/462>`_
+          `Py #472 <https://github.com/DoubleML/doubleml-for-py/pull/472>`_
+          `Py #474 <https://github.com/DoubleML/doubleml-for-py/pull/474>`_
+          `Py #476 <https://github.com/DoubleML/doubleml-for-py/pull/476>`_
+          `Py #478 <https://github.com/DoubleML/doubleml-for-py/pull/478>`_
+          `Py #480 <https://github.com/DoubleML/doubleml-for-py/pull/480>`_
+          `Py #482 <https://github.com/DoubleML/doubleml-for-py/pull/482>`_
+
+      - Maintenance package (by :user:`PhilippBach`, :user:`soodoku`, :user:`SvenKlaassen`, and :user:`vrjdev`)
+        `Py #398 <https://github.com/DoubleML/doubleml-for-py/pull/398>`_
+        `Py #417 <https://github.com/DoubleML/doubleml-for-py/pull/417>`_
+        `Py #418 <https://github.com/DoubleML/doubleml-for-py/pull/418>`_
+        `Py #423 <https://github.com/DoubleML/doubleml-for-py/pull/423>`_
+        `Py #446 <https://github.com/DoubleML/doubleml-for-py/pull/446>`_
+        `Py #448 <https://github.com/DoubleML/doubleml-for-py/pull/448>`_
+        `Py #469 <https://github.com/DoubleML/doubleml-for-py/pull/469>`_
+
+      - Maintenance documentation (by :user:`tobyktbt`)
+        `Docs #279 <https://github.com/DoubleML/doubleml-docs/pull/279>`_
+
+      - **Code and documentation contributors:** Thanks to everyone who has contributed to the maintenance and improvement
+        of the project since version 0.11.4, including:
+        :user:`alibb007`, :user:`AsadGudzevic94`, :user:`chenyangsu`, :user:`dylanpulver`, :user:`JanTeichertKluge`,
+        :user:`leninworld`, :user:`masonrhayes`, :user:`PhilippBach`, :user:`soodoku`, :user:`ssivitskii`,
+        :user:`SvenKlaassen`, :user:`tobyktbt`, :user:`vrjdev`
+
     .. dropdown:: DoubleML 0.11.4
       :class-title: sd-bg-primary sd-font-weight-bold
       :open:
