@@ -37,6 +37,7 @@ extensions = [
     "sphinx.ext.autodoc",
     "sphinx.ext.autosummary",
     "sphinx.ext.coverage",
+    "sphinx.ext.extlinks",
     "sphinx.ext.doctest",
     "sphinx.ext.graphviz",
     "sphinx.ext.intersphinx",
@@ -287,6 +288,13 @@ linkcheck_ignore = [
     # Valid DOI; Causes 403 Client Error: Forbidden for url:...
     "https://doi.org/10.2307/1913646"
 ]
+
+# GitHub profile links for contributor credits in the release notes, e.g. :user:`SvenKlaassen` -> @SvenKlaassen
+extlinks = {"user": ("https://github.com/%s", "@%s")}
+
+# Skip the release notes in linkcheck (many GitHub links; renamed accounts would otherwise break CI),
+# following scikit-learn's handling of its whats_new pages.
+linkcheck_exclude_documents = [r"release/.*"]
 
 # To execute R code via jupyter-execute one needs to install the R kernel for jupyter
 # https://github.com/IRkernel/IRkernel
