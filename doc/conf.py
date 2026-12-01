@@ -286,7 +286,9 @@ linkcheck_ignore = [
     # Valid DOI; Causes 403 Client Error: Forbidden for url:...
     "https://doi.org/10.1093/ectj/utaf011",
     # Valid DOI; Causes 403 Client Error: Forbidden for url:...
-    "https://doi.org/10.2307/1913646"
+    "https://doi.org/10.2307/1913646",
+    # Valid DOI; Causes connection error for host www.jstatsoft.org
+    "https://doi.org/10.18637/jss.v108.i03",
 ]
 
 # GitHub profile links for contributor credits in the release notes, e.g. :user:`SvenKlaassen` -> @SvenKlaassen
