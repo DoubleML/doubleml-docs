@@ -845,6 +845,7 @@ Release Notes
         `R #224 <https://github.com/DoubleML/doubleml-for-r/pull/224>`_
         `R #232 <https://github.com/DoubleML/doubleml-for-r/pull/232>`_
         `R #235 <https://github.com/DoubleML/doubleml-for-r/pull/235>`_
+        `R #241 <https://github.com/DoubleML/doubleml-for-r/pull/241>`_
 
       - **Code and documentation contributors:** Thanks to everyone who has contributed to the maintenance and improvement
         of the project since version 1.0.2, including:
