@@ -289,6 +289,14 @@ linkcheck_ignore = [
     "https://doi.org/10.2307/1913646",
     # Valid DOI; Causes connection error for host www.jstatsoft.org
     "https://doi.org/10.18637/jss.v108.i03",
+    # Valid NBER URL; Causes 403 Client Error: Forbidden for url:...
+    "https://doi.org/10.3386/w24678",
+    # Valid NBER URL; Causes 403 Client Error: Forbidden for url:...
+    "https://dx.doi.org/10.3386/w24678",
+    # Valid NBER URL; Causes 403 Client Error: Forbidden for url:...
+    "https://doi.org/10.3386/w30302",
+    # Valid NBER URL; Causes 403 Client Error: Forbidden for url:...
+    "https://www.nber.org/papers/w30302",
 ]
 
 # GitHub profile links for contributor credits in the release notes, e.g. :user:`SvenKlaassen` -> @SvenKlaassen
