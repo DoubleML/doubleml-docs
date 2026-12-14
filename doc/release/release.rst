@@ -824,9 +824,35 @@ Release Notes
 
   .. tab-item:: R
 
-    .. dropdown:: DoubleML 1.0.2
+    .. dropdown:: DoubleML 1.0.3
       :class-title: sd-bg-primary sd-font-weight-bold
       :open:
+
+      - Bugfixes:
+
+        - Multiplier bootstrap without cross-fitting (``apply_cross_fitting = FALSE``): ``boot_coef`` and ``boot_t_stat`` were swapped
+          `R #239 <https://github.com/DoubleML/doubleml-for-r/pull/239>`_
+        - ``DoubleMLSSM`` with ``score = "nonignorable"``: fold-specific parameters are passed correctly
+          `R #238 <https://github.com/DoubleML/doubleml-for-r/pull/238>`_
+
+      - Maintenance package
+        `R #225 <https://github.com/DoubleML/doubleml-for-r/pull/225>`_
+        `R #230 <https://github.com/DoubleML/doubleml-for-r/pull/230>`_
+        `R #231 <https://github.com/DoubleML/doubleml-for-r/pull/231>`_
+        `R #236 <https://github.com/DoubleML/doubleml-for-r/pull/236>`_
+
+      - Maintenance documentation, citation information and license
+        `R #224 <https://github.com/DoubleML/doubleml-for-r/pull/224>`_
+        `R #232 <https://github.com/DoubleML/doubleml-for-r/pull/232>`_
+        `R #235 <https://github.com/DoubleML/doubleml-for-r/pull/235>`_
+        `R #241 <https://github.com/DoubleML/doubleml-for-r/pull/241>`_
+
+      - **Code and documentation contributors:** Thanks to everyone who has contributed to the maintenance and improvement
+        of the project since version 1.0.2, including:
+        :user:`chenyangsu`, :user:`tobyktbt`
+
+    .. dropdown:: DoubleML 1.0.2
+      :class-title: sd-bg-primary sd-font-weight-bold
 
       - Add sample selection models, thanks to new contributor Petra Jasenakova `@petronelaj <https://github.com/petronelaj>`_
         `R #213 <https://github.com/DoubleML/doubleml-for-r/pull/213>`_
