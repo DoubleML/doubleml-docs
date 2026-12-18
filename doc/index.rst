@@ -202,7 +202,7 @@ Citation
 
 If you use the DoubleML package a citation is highly appreciated. To cite the Python package, please use the following reference:
 
-Bach, P., Chernozhukov, V., Klaassen, S., Kurz, M. S., & Spindler, M., & Teichert-Kluge, J. (2024). DoubleML - Double
+Bach, P., Chernozhukov, V., Klaassen, S., Kurz, M. S., Spindler, M., & Teichert-Kluge, J. (2024). DoubleML - Double
 Machine Learning in Python [Computer software]. `https://github.com/DoubleML/doubleml-for-py <https://github.com/DoubleML/doubleml-for-py>`_.
 
 An accompanying paper to the DoubleML package for Python has been published in the Journal of Machine Learning Research. For citation, please use the following reference:
@@ -225,7 +225,7 @@ Bibtex-entries:
 
     @software{DoubleML,
       title    = {{DoubleML} -- Double Machine Learning in Python},
-      author   = {Bach, Philipp and Chernozhukov, Victor and Klaassen, Sven and Kurz, Malte S. and Spindler, Martin},
+      author   = {Bach, Philipp and Chernozhukov, Victor and Klaassen, Sven and Kurz, Malte S. and Spindler, Martin and Teichert-Kluge, Jan},
       year     = {2024},
       version  = {latest},
       url      = {https://github.com/DoubleML/doubleml-for-py},
